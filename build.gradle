@@ -1,0 +1,115 @@
+//plugins {
+//	id 'java'
+//	id 'org.springframework.boot' version '4.1.0'
+//	id 'io.spring.dependency-management' version '1.1.7'
+//}
+//
+//group = 'com.example'
+//version = '0.0.1-SNAPSHOT'
+//
+//java {
+//	toolchain {
+//		languageVersion = JavaLanguageVersion.of(17)
+//	}
+//}
+//
+//repositories {
+//	mavenCentral()
+//}
+//
+//dependencies(({
+//    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+//    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+//    compileOnly 'org.projectlombok:lombok'
+//    annotationProcessor 'org.projectlombok:lombok'
+//    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+//    testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
+//    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+//    testImplementation 'org.springframework.boot:spring-boot-starter-webflux-test'
+//    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+//    implementation 'org.springframework.boot:spring-boot-h2console'
+//    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+//    runtimeOnly 'com.h2database:h2'
+//    runtimeOnly 'com.mysql:mysql-connector-j'
+//    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+//    testCompileOnly 'org.projectlombok:lombok'
+//    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+//    testAnnotationProcessor 'org.projectlombok:lombok'
+//    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+//    testImplementation 'org.springframework.boot:spring-boot-starter-data-redis-test'
+//    implementation 'org.springframework.boot:spring-boot-starter-cache'
+//    implementation 'org.springframework.boot:spring-boot-starter-validation'
+//    testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+//} as Closure))
+//
+//
+//tasks.named('test') {
+//	useJUnitPlatform()
+//}
+
+
+
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.4'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // Spring MVC REST API
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Spring Data JPA + Hibernate
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // MySQL Driver
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+
+    // Spring Boot Actuator
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+
+    // Validation
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+
+    // Redis
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+
+
+    // Cache
+    implementation 'org.springframework.boot:spring-boot-starter-cache'
+
+
+    // H2 Database (optional - for testing)
+    runtimeOnly 'com.h2database:h2'
+
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
