@@ -204,6 +204,7 @@ public class LearnerManagementService {
 
     public List<Course> getAllCourses() {
         return courseRepository.findAll();
+
     }
 }
 //    public List<Learner> findByLearnerName(String learnerName) {
