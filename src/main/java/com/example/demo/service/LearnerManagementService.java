@@ -13,6 +13,7 @@ import com.example.demo.repository.CohortRepository;
 import com.example.demo.repository.CourseRepository;
 import com.example.demo.repository.LearnerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -49,7 +50,10 @@ public class LearnerManagementService {
 
     }
 
+    @Cacheable(value = "learners", key = "#learnerId")
     public Learner findById(Long learnerId) throws LearnerNotFoundException {
+
+        System.out.println("Fetching from database...");
         Optional<Learner> learner = learnerRepository.findById(learnerId);
         if (learner.isEmpty()) {
             throw new LearnerNotFoundException("Learner not found"+ learnerId);

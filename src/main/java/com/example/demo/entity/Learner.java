@@ -39,6 +39,19 @@ public class Learner {
     @JsonIgnore
     private List<Cohort> cohorts;
 
+    // Custom constructor for testing
+    public Learner(Long learnerId, String learnerName, String learnerEmail, String learnerPhone) {
+        this.learnerId = learnerId;
+        this.learnerName = learnerName;
+        this.learnerEmail = learnerEmail;
+        this.learnerPhone = learnerPhone;
+    }
+
+    public Learner(String learnerName, String learnerEmail, String learnerPhone) {
+        this.learnerName = learnerName;
+        this.learnerEmail = learnerEmail;
+        this.learnerPhone = learnerPhone;
+    }
 }
 
 
